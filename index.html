@@ -534,8 +534,6 @@
             border: 0;
             background: none;
             color: inherit;
-            font-family: inherit;
-            font-weight: inherit;
             padding: 0
         }
 
@@ -747,7 +745,7 @@
 
         const route = () => {
             const id = location.hash.slice(1);
-            const secret = id === "404" || id === "500";
+            const secret = id === "404";
             const ep = !secret && /^\d{3}$/.test(id);
             const pg = ep ? pages.find(p => p.id === "nieuw") : (pages.find(p => p.id === (secret ? "geheim" : id)) || pages[0]);
             pages.forEach(p => p.hidden = p !== pg);
@@ -927,7 +925,7 @@
                 const n = Number.parseInt(buf, 10);
                 buf = "";
                 osd.textContent = p3(n);
-                if (n === 404 || n === 500) {
+                if (n === 404) {
                     location.hash = n;
                     hideLater(1200)
                 } else if (n >= 1 && n <= episodes.length) {
